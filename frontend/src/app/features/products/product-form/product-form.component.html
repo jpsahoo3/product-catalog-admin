@@ -1,0 +1,41 @@
+<h2>{{ isEdit ? 'Edit Product' : 'New Product' }}</h2>
+
+<form (ngSubmit)="save()" #form="ngForm" style="max-width:400px;">
+  <mat-form-field appearance="outline" class="full-width" style="width:100%;">
+    <mat-label>Name</mat-label>
+    <input matInput name="name" [(ngModel)]="model.name" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width" style="width:100%;">
+    <mat-label>Price</mat-label>
+    <input
+      matInput
+      type="number"
+      name="price"
+      [(ngModel)]="model.price"
+      required
+      min="0"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width" style="width:100%;">
+    <mat-label>Image URL</mat-label>
+    <input matInput name="image_url" [(ngModel)]="model.image_url" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width" style="width:100%;">
+    <mat-label>Category</mat-label>
+    <mat-select name="categoryId" [(ngModel)]="model.categoryId" required>
+      <mat-option *ngFor="let c of categories" [value]="c.id">
+        {{ c.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">
+    Save
+  </button>
+  <button mat-button type="button" (click)="cancel()">
+    Cancel
+  </button>
+</form>

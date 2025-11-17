@@ -1,0 +1,13 @@
+<h2>Bulk Upload Products</h2>
+
+<p>
+  Upload a CSV file with columns:
+  <strong>name,price,image_url,category_name</strong>
+</p>
+
+<input type="file" (change)="onFileSelected($event)" />
+<button mat-raised-button color="primary" (click)="upload()" [disabled]="uploading">
+  {{ uploading ? 'Uploading...' : 'Upload' }}
+</button>
+
+<p *ngIf="message">{{ message }}</p>
